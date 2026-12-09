@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ml"><head><meta charset="utf-8">
+<title>ഒന്നാം ക്ലാസ് അറബി – പരീക്ഷാ ഗെയിം</title>
+<meta name="claude:search" content="Interactive Arabic game for Class 1 Kerala students with the numbered activities of two second-term question papers (2024-25 and 2025-26): coloring, odd one out, counting, missing letters, matching, reading balloons. 3D animated cards, flowers on click and spoken praise like أحسنت.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Anek+Malayalam:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+*{box-sizing:inherit}
+html,body{margin:0;min-height:100%}
+body{font-family:'Anek Malayalam',sans-serif;background:linear-gradient(160deg,#7c4dff,#29b6f6 55%,#69f0ae);background-attachment:fixed;color:#2b2150;perspective:1200px;overflow-x:hidden}
+.wrap{max-width:640px;margin:0 auto;padding:12px 12px 90px;position:relative;z-index:1}
+h1{margin:4px 0;text-align:center;color:#fff;font-size:22px;text-shadow:0 3px 0 #5e35b1,0 6px 8px #0004}
+.bar{height:16px;background:#fff6;border-radius:9px;overflow:hidden;box-shadow:inset 0 2px 4px #0003}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(#ffd54f,#ff9800);transition:width .5s;border-radius:9px}
+.info{display:flex;justify-content:space-between;color:#fff;font-weight:800;margin:6px 4px}
+#nav{text-align:center;margin:6px 0}
+.card{background:#fff;border-radius:24px;padding:16px;margin-top:10px;transform:rotateX(2deg);box-shadow:0 10px 0 #b39ddb,0 22px 30px #0004;animation:in .6s}
+@keyframes in{from{transform:rotateY(-80deg) translateZ(-150px);opacity:0}to{transform:rotateX(2deg);opacity:1}}
+.q{font-size:18px;font-weight:800;text-align:center;margin:0 0 8px}
+.tg{display:inline-block;background:#ff5252;color:#fff;border-radius:50%;min-width:34px;height:34px;line-height:34px;text-align:center;box-shadow:0 4px 0 #b71c1c;font-family:sans-serif}
+.v{font-size:64px;text-align:center;line-height:1.2;animation:bob 2s ease-in-out infinite;filter:drop-shadow(0 12px 6px #0004);word-break:break-all}
+.v small{display:block;font:700 48px 'Sakkal Majalla',Amiri,serif;direction:rtl}
+@keyframes bob{50%{transform:translateY(-8px) rotateY(12deg)}}
+.opts,.m{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.b{font:700 36px 'Sakkal Majalla',Amiri,serif;direction:rtl;border:0;border-radius:18px;padding:12px 6px;background:var(--c,#ffca28);color:#3e2723;cursor:pointer;box-shadow:0 7px 0 var(--d,#f57f17),0 12px 14px #0003;transition:transform .1s,box-shadow .1s;min-height:64px;touch-action:manipulation}
+.b:active{transform:translateY(6px);box-shadow:0 1px 0 var(--d,#f57f17)}
+.mb{font-size:30px;padding:8px 4px}.gr{filter:grayscale(1)}
+.b.sel{background:#4fc3f7;box-shadow:0 7px 0 #0277bd,0 12px 14px #0003}
+.b.ok{background:#66bb6a;box-shadow:0 7px 0 #2e7d32;color:#fff}
+.b.no{animation:sh .4s;background:#ef5350;box-shadow:0 7px 0 #b71c1c;color:#fff}
+@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.opts .b:nth-child(4n+1),#L .b:nth-child(4n+1),#R .b:nth-child(4n+1),#K .b:nth-child(4n+1){--c:#ff8a80;--d:#d32f2f}
+.opts .b:nth-child(4n+2),#L .b:nth-child(4n+2),#R .b:nth-child(4n+2),#K .b:nth-child(4n+2){--c:#82b1ff;--d:#2962ff}
+.opts .b:nth-child(4n+3),#L .b:nth-child(4n+3),#R .b:nth-child(4n+3),#K .b:nth-child(4n+3){--c:#ea80fc;--d:#aa00ff}
+.opts .b:nth-child(4n),#L .b:nth-child(4n),#R .b:nth-child(4n),#K .b:nth-child(4n){--c:#ffd740;--d:#ff8f00}
+.slots{display:flex;gap:8px;justify-content:center;direction:rtl;margin:12px 0;flex-wrap:wrap}
+.slots .b{width:62px;min-height:62px;padding:4px;background:#e1f5fe;box-shadow:inset 0 3px 6px #0003;font-size:38px}
+#K .b{background:var(--c);box-shadow:0 6px 0 var(--d),0 10px 12px #0003}
+.go{display:block;margin:14px auto 0;font:800 18px 'Anek Malayalam',sans-serif;direction:ltr;padding:12px 24px;background:#ab47bc;color:#fff;box-shadow:0 7px 0 #6a1b9a}
+.nv{font:800 16px 'Anek Malayalam',sans-serif;direction:ltr;min-height:46px;padding:4px 16px;margin:0 5px;display:inline-block}
+.tl{font:800 16px 'Anek Malayalam',sans-serif;direction:ltr;min-height:112px}
+.tl span{font-size:46px;display:inline-block;animation:bob 2s ease-in-out infinite}
+.tl .tg{font-size:20px;animation:none;min-width:40px;height:40px;line-height:40px}
+.tl small{font-size:13px;font-weight:500}
+.hide{display:none}
+.bls{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;direction:rtl;margin-top:10px}
+.bl{font:700 36px 'Sakkal Majalla',Amiri,serif;min-width:92px;height:112px;border:0;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;box-shadow:inset -8px -10px 14px #0003,0 10px 14px #0003;cursor:pointer;animation:bob 2.4s ease-in-out infinite;touch-action:manipulation}
+.bl.pp{animation:pp .5s forwards}
+@keyframes pp{50%{transform:scale(1.4)}to{transform:scale(1);opacity:.45}}
+.sw{width:84px;min-height:64px;border-radius:50%;font-size:30px}
+.sw.on{transform:scale(1.25);outline:5px solid #333}
+.lb{font:700 17px 'Sakkal Majalla',Amiri,serif;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:4px;fill:#222;pointer-events:none}
+.pal{display:flex;gap:16px;justify-content:center;margin-top:10px}
+#pr{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font:700 80px 'Sakkal Majalla',Amiri,serif;color:#fff;text-shadow:0 5px 0 #e65100,0 10px 18px #000a;pointer-events:none;z-index:9;opacity:0;white-space:nowrap}
+#pr.on{animation:pr 1.4s}
+@keyframes pr{0%{opacity:0;transform:translate(-50%,-50%) rotateY(180deg) scale(.2)}30%{opacity:1;transform:translate(-50%,-50%) rotateY(0) scale(1.2)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%) scale(1)}}
+.cf{position:fixed;top:-40px;font-size:28px;animation:fall 2s linear forwards;z-index:8;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.end{text-align:center}.end .v{font-size:80px}
+.fl{position:fixed;font-size:34px;pointer-events:none;z-index:20;animation:fly 1.3s ease-out forwards}
+@keyframes fly{from{transform:translate3d(0,0,0) scale(.3)}to{transform:translate3d(var(--x),var(--y),200px) scale(1.7) rotate(var(--r));opacity:0}}
+.bgi{position:fixed;bottom:-70px;font-size:42px;opacity:.75;pointer-events:none;z-index:0;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-125vh) rotateY(360deg)}}
+#mas{position:fixed;right:8px;bottom:56px;font-size:60px;z-index:7;pointer-events:none;animation:bob 2s ease-in-out infinite;filter:drop-shadow(0 8px 5px #0005)}
+#mas.jp{animation:jp .9s}
+@keyframes jp{40%{transform:translateY(-90px) rotateY(360deg) scale(1.5)}}
+#gd{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;justify-content:space-around;align-items:flex-end;font-size:36px;z-index:5;pointer-events:none;background:linear-gradient(transparent,#2e7d3299)}
+@keyframes gr{from{transform:scale(0) rotateY(180deg)}}
+</style></head><body><div class="wrap">
+<h1>🌟 അറബി കളിക്കാം 🌟</h1>
+<div id="nav" class="hide"><button class="b nv" id="bk">⬅️ പിന്നിലേക്ക്</button><button class="b nv" id="hm">🏠 ഹോം</button></div>
+<div class="info"><span id="n"></span><span id="s"></span></div>
+<div class="bar"><i id="p"></i></div>
+<div id="c"></div></div><div id="pr"></div><div id="mas">🐻</div><div id="gd"></div>
+<script>
+const P=(q,v,o,a,m)=>({t:'p',q,v,o,a,m}),M=(q,pr,ex,g)=>({t:'m',q,pr,ex,g}),O=(q,v,w,x,l)=>({t:'o',q,v,w,x,l}),R=(q,w)=>({t:'r',q,w}),F=q=>({t:'f',q}),A=(id,t,s)=>({id,t,s});
+const PP=[{t:'ചോദ്യപേപ്പർ 1',s:'2024-25 · രണ്ടാം ടേം',e:'📘',A:[
+A('I-A','നിറം നൽകാം',[M('നിറപദവും ചിത്രവും ചേർത്ത് ചിത്രങ്ങൾക്ക് നിറം നൽകാം 🎨',[['أَخْضَرُ','🍃'],['أَحْمَرُ','🌺'],['أَصْفَرُ','🍌']],0,1)]),
+A('I-B','ഒറ്റയാനെ കണ്ടെത്തി ശരി അടയാളം നൽകാം',[P('ഒറ്റയാൻ ഏത്? (1)','🐱🐘🐶🦆',['قِطٌّ','فِيلٌ','كَلْبٌ','بَطَّةٌ'],[3]),P('ഒറ്റയാൻ ഏത്? (2)','🚚🚗⚽🚲',['شَاحِنَةٌ','سَيَّارَةٌ','كُرَةٌ','دَرَّاجَةٌ'],[2])]),
+A('II-A','ശരിയായത് തിരഞ്ഞെടുത്ത് എഴുതാം',[P('എണ്ണി ശരിയായ സംഖ്യ തിരഞ്ഞെടുക്കാം','🎈🎈🎈',['٣','٤','٥'],[0]),P('ശരിയായ അക്ഷരം തിരഞ്ഞെടുക്കാം','🖊️<small>؟ لَمٌ</small>',['كَ','قَ','لَ'],[1]),P('ശരിയായ അക്ഷരം തിരഞ്ഞെടുക്കാം','🍌<small>؟ وْزٌ</small>',['مَ','مِ','مُ'],[0])]),
+A('II-B','ശരിയായ വാക്ക് തിരഞ്ഞെടുത്ത് എഴുതാം',[P('ചിത്രത്തിന് ചേർന്ന വാക്ക്','🐒',['ظَبْيٌ','أَسَدٌ','قِرْدٌ'],[2]),P('ചിത്രത്തിന് ചേർന്ന വാക്ക്','📖',['كَتَبَ','كِتَابٌ','كَبَابٌ'],[1])]),
+A('III-A','മാതൃക പോലെ യോജിപ്പിക്കാം',[M('അക്ഷരങ്ങളും വാക്കും ചേർക്കാം',[['ش م س','شَمْسٌ'],['ب د أ','بَدَأَ'],['ف ت ح','فَتَحَ'],['ن ا م','نَامَ'],['ن ص ر','نَصَرَ'],['د ر س','دَرَسَ']])]),
+A('III-B','വിട്ടുപോയ അക്ഷരങ്ങൾ ചേർത്തെഴുതാം',[P('വിട്ടുപോയ അക്ഷരം ഏത്?','⚽<small>كُ ؟ ةٌ</small>',['ر','ل','م'],[0]),P('വിട്ടുപോയ അക്ഷരം ഏത്?','🌳<small>؟ جَرَةٌ</small>',['ش','س','ص'],[0]),P('വിട്ടുപോയ അക്ഷരം ഏത്?','🦒<small>؟ رَافَةٌ</small>',['ز','ر','ذ'],[0]),O('ചിത്രത്തിന്റെ പേര് അക്ഷരങ്ങൾ ക്രമത്തിൽ തൊട്ട് എഴുതാം','🐇',['أ','ر','ن','ب'],['ف','م'])]),
+A('IV','നമുക്ക് വായിക്കാം',[R('ബലൂണുകൾ തൊട്ട് വായിക്കാം 🎈',['فَازَ','نَقَرَ','حَصَدَ','شَ','زُ','مِ','دْ'])]),
+A('V-A','ചിത്രത്തിലെ വസ്തുക്കളുടെ പേര് അറബിയിൽ പറയാം',[M('ചിത്രവും പേരും ചേർക്കാം',[['🐒','قِرْدٌ'],['🐘','فِيلٌ'],['🚗','سَيَّارَةٌ'],['🚲','دَرَّاجَةٌ'],['🚚','شَاحِنَةٌ']])]),
+A('V-B','എണ്ണിപ്പറയാം',[O('ചെറുതിൽ നിന്ന് വലുതിലേക്ക് സംഖ്യകൾ ക്രമത്തിൽ തൊടാം','🔢',['٣','٤','٥','٦'],0,1)])]},
+{t:'ചോദ്യപേപ്പർ 2',s:'2025-26 · രണ്ടാം ടേം',e:'📗',A:[
+A('I-A','നിറം നൽകാം',[F('പൂവിലെ ഓരോ ഭാഗത്തും എഴുതിയ നിറം കൊടുക്കാം. ആദ്യം നിറം തൊടൂ, പിന്നെ ഭാഗം തൊടൂ 🌼')]),
+A('I-B','ചിത്രം നിരീക്ഷിച്ച് എണ്ണം എഴുതാം',[P('എത്ര പ്രാവുകൾ ഉണ്ട്?','🕊️🕊️🕊️🕊️',['٣','٤','٥'],[1]),P('എത്ര കുരങ്ങുകൾ (قِرْد) ഉണ്ട്?','🐒🐒🐒🐒🐒',['٤','٥','٦'],[1]),P('എത്ര ആപ്പിൾ (تُفَّاح) ഉണ്ട്?','🍎🍎🍎🍎🍎🍎',['٥','٦','٧'],[1]),P('എത്ര മുയലുകൾ ഉണ്ട്?','🐇🐇🐇',['٢','٣','٤'],[1])]),
+A('II-A','ചിത്രത്തിന് യോജിച്ച പദം കണ്ടെത്താം',[P('ചിത്രത്തിന് ചേർന്ന പദം','🐆',['كَلْبٌ','نَمِرٌ'],[1]),P('ചിത്രത്തിന് ചേർന്ന പദം','🌳',['سَمَكٌ','شَجَرَةٌ'],[1]),P('ചിത്രത്തിന് ചേർന്ന പദം','🚚',['سَيَّارَةٌ','شَاحِنَةٌ'],[1]),P('ചിത്രത്തിന് ചേർന്ന പദം','🍌🍌',['مَوْزٌ','رُمَّانٌ'],[0])]),
+A('II-B','വിട്ടുപോയ അക്ഷരം എഴുതാം',[P('വിട്ടുപോയ അക്ഷരം ഏത്?','🦒<small>؟ رَافَةٌ</small>',['ز','ر','ذ'],[0]),P('വിട്ടുപോയ അക്ഷരം ഏത്?','🐘<small>؟ يلٌ</small>',['ف','ق','ب'],[0]),P('വിട്ടുപോയ അക്ഷരം ഏത്?','🦌<small>؟ بْيٌ</small>',['ظ','ط','ض'],[0])]),
+A('III-A','ശരിയായതിലേക്ക് വരച്ച് യോജിപ്പിക്കാം',[M('അക്ഷരങ്ങളും വാക്കും ചേർക്കാം',[['ن ظ ر','نَظَرَ'],['ر م ز','رَمَزَ'],['ص د ق','صَدَقَ'],['ف س د','فَسَدَ'],['ر ب ح','رَبِحَ'],['ش ك ر','شَكَرَ'],['ر ز ق','رَزَقَ']])]),
+A('III-B','മാതൃകയിലേതുപോലെ എഴുതാം',[O('كَتَبَ പോലെ എഴുതാം: نَحَرَ','✍️',['ن','ح','ر']),O('كَتَبَ പോലെ എഴുതാം: صَاحَ','✍️',['ص','ا','ح'])]),
+A('IV-A','അനുയോജ്യമായ പദങ്ങളിലേക്ക് ചേർത്ത് വരക്കാം',[P('"ا" (ആ) ശബ്ദമുള്ള എല്ലാ പദങ്ങളും തിരഞ്ഞെടുക്കൂ','🔗',['فَازَ','صَاحَ','فَتَحَ','زَارَ','دَرَسَ','نَالَ','فَاحَ','كَتَبَ'],[0,1,3,5,6],1)]),
+A('IV-B','സുകൂൻ (ـْ) വന്ന പദങ്ങൾ കണ്ടെത്താം',[P('സുകൂൻ വന്ന എല്ലാ പദങ്ങളും തിരഞ്ഞെടുക്കൂ','👆',['قِرْدٌ','مَوْزٌ','نَمِرٌ','وَرْدٌ','سَمَكٌ','ظَبْيٌ'],[0,1,3,5],1)]),
+A('IV-C','ഒറ്റയാനെ കണ്ടെത്തി എഴുതുക',[P('കൂട്ടത്തിൽ പെടാത്തത് ഏത്?','🍎🍇🦁🍌',['تُفَّاحٌ','رُمَّانٌ','أَسَدٌ','مَوْزٌ'],[2])]),
+A('V','ചിത്രത്തിലുള്ളവയുടെ പേര് എഴുതി വരച്ചു ചേർക്കാം',[M('ചിത്രവും പേരും ചേർക്കാം (ചില പേരുകൾ അധികമാണ്!)',[['🌳','شَجَرَةٌ'],['🐘','فِيلٌ'],['🦌','ظَبْيٌ'],['🐇','أَرْنَبٌ'],['🐒','قِرْدٌ'],['🍎','تُفَّاحٌ']],['مَوْزٌ','دِيكٌ','جَزَرٌ'])])]}];
+const $=id=>document.getElementById(id),sh=a=>[...a].sort(()=>Math.random()-.5),done=()=>!$('nx').classList.contains('hide');
+let pi=0,ai=0,si=0,S=[],sc=0,tr=0,tok=0,vw='h',AC,ms=0;const dn=new Set,FL=['🌸','🌼','🌺','🌻','🌷','🦋','🐝','⭐'],MS=['🐻','🦁','🐼','🐨','🐯','🐰'];
+function tone(f,d=.15,ty='sine'){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();f.forEach((x,k)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=x;o.connect(g);g.connect(AC.destination);const t=AC.currentTime+k*d;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+d*1.6);o.start(t);o.stop(t+d*1.6)})}catch(e){}}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';const v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.toLowerCase().startsWith('ar'));if(v)u.voice=v;u.rate=.8;u.pitch=1.3;speechSynthesis.speak(u)}catch(e){}}
+function pop(t){const e=$('pr');e.textContent=t;e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}
+function burst(x,y,n){for(let k=0;k<n;k++){const e=document.createElement('div');e.className='fl';e.textContent=FL[Math.floor(Math.random()*FL.length)];e.style.left=x+'px';e.style.top=y+'px';e.style.setProperty('--x',(Math.random()*260-130)+'px');e.style.setProperty('--y',(-Math.random()*220-40)+'px');e.style.setProperty('--r',(Math.random()*720-360)+'deg');document.body.appendChild(e);setTimeout(()=>e.remove(),1400)}}
+document.addEventListener('pointerdown',e=>burst(e.clientX,e.clientY,4));
+function jump(){const m=$('mas');m.textContent='🥳';m.classList.remove('jp');void m.offsetWidth;m.classList.add('jp');burst(innerWidth/2,innerHeight/2,20);setTimeout(()=>{m.textContent=MS[++ms%MS.length]},1200)}
+function grow(){const g=$('gd');if(g.children.length>=12)g.innerHTML='';const f=document.createElement('span');f.textContent=['🌷','🌻','🌼','🌹','🌺'][g.children.length%5];f.style.animation='gr .8s';g.appendChild(f)}
+function good(){const w=['أَحْسَنْتَ','مُمْتَاز','مَبْرُوك','رَائِع'][Math.floor(Math.random()*4)];tone([523,659,784,1047],.12);say(w);pop(w);
+for(let k=0;k<22;k++){const e=document.createElement('div');e.className='cf';e.textContent=['⭐','🎉','🌟','🎈','💛'][k%5];e.style.left=Math.random()*95+'vw';e.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),3000)}
+const nx=$('nx');if(!tr&&nx)sc++;$('s').textContent='⭐ '+sc;if(nx){nx.classList.remove('hide');const t=tok;setTimeout(()=>{if(t==tok)nxt()},2800)}jump();grow()}
+function bad(el){tr++;$('mas').textContent='😢';setTimeout(()=>$('mas').textContent=MS[ms%MS.length],900);tone([220,170],.14,'sawtooth');pop('حَاوِلْ مَرَّةً أُخْرَى');if(el){el.classList.add('no');setTimeout(()=>el.classList.remove('no'),500)}}
+const nav=v=>$('nav').classList.toggle('hide',!v);
+function home(){vw='h';tok++;nav(0);$('n').textContent='';$('s').textContent='⭐ '+sc;$('p').style.width='0';$('c').innerHTML='<div class="card"><p class="q" style="font-size:22px">ചോദ്യപേപ്പർ തിരഞ്ഞെടുക്കൂ 👇</p><div class="opts">'+PP.map((p,k)=>'<button class="b tl" onclick="lst('+k+')"><span>'+p.e+'</span><br>'+p.t+'<br><small>'+p.s+'</small></button>').join('')+'</div></div>'}
+function lst(k){if(k!=null)pi=k;vw='l';tok++;nav(1);$('n').textContent='';$('s').textContent='⭐ '+sc;$('p').style.width='0';const p=PP[pi];$('c').innerHTML='<div class="card"><p class="q" style="font-size:20px">'+p.e+' '+p.t+' · '+p.s+'</p><div class="opts">'+p.A.map((a,k)=>'<button class="b tl" onclick="go('+k+')"><span class="tg">'+(k+1)+'</span><br>'+a.t+'<br><small>'+a.id+(dn.has(pi+'-'+k)?' ✅':'')+'</small></button>').join('')+'</div></div>'}
+function go(k){ai=k;S=PP[pi].A[k].s;si=0;vw='s';show()}
+function nxt(){tok++;si++;si<S.length?show():fin()}
+function fin(){vw='f';tok++;dn.add(pi+'-'+ai);$('p').style.width='100%';const a=PP[pi].A,nx=ai+1<a.length;$('c').innerHTML='<div class="card end"><div class="v">🏆</div><p class="q" style="font-size:24px">പ്രവർത്തനം '+(ai+1)+' ('+a[ai].id+') കഴിഞ്ഞു!</p><div style="font:700 64px Sakkal Majalla,Amiri,serif">مَبْرُوك</div><p class="q">⭐ '+sc+'</p>'+(nx?'<button class="b go" onclick="go('+(ai+1)+')">അടുത്ത പ്രവർത്തനം ➡️</button>':'')+'<button class="b go" onclick="lst()">📋 പ്രവർത്തനങ്ങൾ</button><button class="b go" onclick="home()">🏠 ഹോം</button></div>';good()}
+function show(){tok++;tr=0;nav(1);const a=PP[pi].A[ai],q=S[si];$('n').textContent=a.id+' · '+(si+1)+'/'+S.length;$('s').textContent='⭐ '+sc;$('p').style.width=si/S.length*100+'%';
+let h='<div class="card"><p class="q"><span class="tg">'+(ai+1)+'</span> '+a.t+'</p><p class="q" style="font-size:16px;font-weight:500">'+q.q+'</p>';
+if(q.t=='p')h+='<div class="v">'+q.v+'</div><div class="opts" id="o"></div>'+(q.m?'<button class="b go" id="ck">✔ പരിശോധിക്കാം</button>':'');
+if(q.t=='m')h+='<div class="m"><div id="L"></div><div id="R"></div></div>';
+if(q.t=='o')h+='<div class="v">'+q.v+'</div><div class="slots" id="S"></div><div class="slots" id="K"></div>';
+if(q.t=='r')h+='<div class="bls" id="B"></div>';
+if(q.t=='f')h+='<div id="FL"></div><div class="pal" id="PL"></div>';
+h+='<button class="b go hide" id="nx">അടുത്തത് ➜</button></div>';$('c').innerHTML=h;$('nx').onclick=nxt;
+({p:pick,m:match,o:order,r:read,f:flower})[q.t](q)}
+function pick(q){const box=$('o'),sel=new Set,ans=q.a.map(k=>q.o[k]);
+sh(q.o).forEach(s=>{const b=document.createElement('button');b.className='b';b.textContent=s;b.onclick=()=>{if(done())return;
+if(q.m){sel.has(s)?sel.delete(s):sel.add(s);b.classList.toggle('sel');tone([600],.08);return}
+if(ans[0]==s){b.classList.add('ok');good()}else bad(b)};box.appendChild(b)});
+if(q.m)$('ck').onclick=()=>{if(done())return;if(sel.size==ans.length&&ans.every(a=>sel.has(a))){[...box.children].forEach(b=>sel.has(b.textContent)&&b.classList.add('ok'));good()}else bad()}}
+function match(q){let sel=null,n=0;
+const mk=(c,txt,k,col,gr)=>{const b=document.createElement('button');b.className='b mb'+(gr?' gr':'');b.innerHTML=txt;b.style.cssText+='display:block;width:100%;margin-bottom:12px';
+b.onclick=()=>{if(b.classList.contains('ok'))return;tone([500],.08);
+if(!sel||sel.col==col){if(sel)sel.b.classList.remove('sel');b.classList.add('sel');sel={b,k,col};return}
+const l=col?sel:{b,k,col},r=col?{b,k,col}:sel;sel.b.classList.remove('sel');sel=null;
+if(l.k==r.k&&l.k>=0){l.b.classList.add('ok');r.b.classList.add('ok');r.b.classList.remove('gr');tone([700,900],.09);if(++n==q.pr.length)good()}else bad(b)};c.appendChild(b)};
+q.pr.forEach((p,k)=>mk($('L'),p[0],k,0));
+sh([...q.pr.map((p,k)=>[p[1],k]),...(q.ex||[]).map(x=>[x,-1])]).forEach(x=>mk($('R'),x[0],x[1],1,q.g))}
+function order(q){const Sl=$('S'),K=$('K');let pos=0;if(q.l)Sl.style.direction='ltr';q.w.forEach(()=>{const d=document.createElement('div');d.className='b';Sl.appendChild(d)});
+let pool=sh(q.w.concat(q.x||[]));if(!q.x&&pool.join()==q.w.join())pool.reverse();
+pool.forEach(l=>{const b=document.createElement('button');b.className='b';b.textContent=l;b.onclick=()=>{if(pos>=q.w.length)return;if(l==q.w[pos]){Sl.children[pos].textContent=l;Sl.children[pos].style.background='#c8e6c9';pos++;b.style.visibility='hidden';tone([660],.1);if(pos==q.w.length)good()}else bad(b)};K.appendChild(b)})}
+function read(q){const B=$('B');let n=0;const cs=['#ff8a80','#82b1ff','#ea80fc','#ffd740','#69f0ae','#ffab40','#80deea'];
+q.w.forEach((w,k)=>{const b=document.createElement('button');b.className='bl';b.style.background=cs[k%7];b.textContent=w;b.onclick=()=>{say(w);tone([500+k*60],.1);if(b.classList.contains('pp'))return;b.classList.add('pp');if(++n==q.w.length)setTimeout(good,1200)};B.appendChild(b)})}
+function flower(q){const col=['#e53935','#fdd835','#43a047'],sw=['🟥','🟨','🟩'];let cur=null,n=0,pt='';
+for(let a=0;a<6;a++){const r=(-90+a*60)*Math.PI/180;pt+=`<circle cx="${120+46*Math.cos(r)}" cy="${90+46*Math.sin(r)}" r="26"/>`}
+const ps=[[1,pt,'أَصْفَرُ',120,50],[0,'<circle cx="120" cy="90" r="28"/>','أَحْمَرُ',120,96],[2,'<ellipse cx="78" cy="190" rx="40" ry="17" transform="rotate(-28 78 190)"/>','أَخْضَرُ',78,196],[2,'<ellipse cx="165" cy="185" rx="40" ry="17" transform="rotate(28 165 185)"/>','أَخْضَرُ',165,191],[0,'<rect x="68" y="238" width="104" height="24" rx="6"/>','أَحْمَرُ',120,256],[0,'<polygon points="78,262 162,262 148,308 92,308"/>','أَحْمَرُ',120,290]];
+let h='<svg viewBox="0 0 240 310" style="width:100%;max-height:340px"><line x1="120" y1="120" x2="120" y2="240" stroke="#2e7d32" stroke-width="8"/>';
+ps.forEach((p,k)=>h+=`<g class="pt" data-k="${k}" style="fill:#eceff1;stroke:#455a64;stroke-width:3;cursor:pointer">${p[1]}</g>`);
+ps.forEach(p=>h+=`<text class="lb" x="${p[3]}" y="${p[4]}">${p[2]}</text>`);$('FL').innerHTML=h+'</svg>';
+col.forEach((c,k)=>{const b=document.createElement('button');b.className='b sw';b.style.background=c;b.textContent='🖌️';b.onclick=()=>{cur=k;tone([500],.08);[...$('PL').children].forEach(x=>x.classList.remove('on'));b.classList.add('on')};$('PL').appendChild(b)});
+document.querySelectorAll('.pt').forEach(g=>g.onclick=()=>{const k=+g.dataset.k;if(g.dataset.d)return;if(cur==null){pop('ആദ്യം ഒരു നിറം തൊടൂ');return}
+if(ps[k][0]==cur){g.style.fill=col[cur];g.dataset.d=1;tone([700,900],.09);if(++n==ps.length)good()}else bad()})}
+$('bk').onclick=()=>{vw=='s'?(si>0?(si--,show()):lst()):vw=='f'?lst():vw=='l'?home():0};$('hm').onclick=home;
+for(let k=0;k<10;k++){const e=document.createElement('div');e.className='bgi';e.textContent=['🎈','🦋','☁️','🌈','🐝','⭐'][k%6];e.style.left=k*10+'vw';e.style.animationDuration=(9+k%5*3)+'s';e.style.animationDelay=-k*1.5+'s';document.body.appendChild(e)}
+home();
+</script></body></html>
